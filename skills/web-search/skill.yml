@@ -1,0 +1,27 @@
+name: web-search
+description: Web search using SearXNG meta-search engine
+version: 2.0.0
+author: TinyClaw
+
+tools:
+  - name: search
+    description: Search the web using SearXNG
+    handler: search.py
+    parameters:
+      query:
+        type: string
+        required: true
+        description: Search query
+      num_results:
+        type: integer
+        default: 5
+        description: Number of results to return
+      categories:
+        type: string
+        default: general
+        description: Search categories
+
+config:
+  searxng_instance: "${SEARXNG_URL:-https://searx.be}"
+  timeout: 10
+  max_results: 20
